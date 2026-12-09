@@ -49,7 +49,7 @@ const aboutContent = {
       "We educate not only for examinations but also for life."
     ],
     [
-      "A Message from the Founders",
+      "A Message from the Founder",
       "At Sunshine Academy, we believe that every child deserves the opportunity to learn, grow and shine. Our commitment is to nurture excellence, build character and prepare future generations to make a positive difference in the world."
     ],
     [
@@ -119,7 +119,7 @@ const aboutContent = {
       "Nous éduquons non seulement pour les examens, mais aussi pour la vie."
     ],
     [
-      "Un mot des fondateurs",
+      "Un mot du fondateur",
       "À Sunshine Academy, nous croyons que chaque enfant mérite la possibilité d’apprendre, de grandir et de briller. Nous nous engageons à cultiver l’excellence, à former le caractère et à préparer les générations futures à contribuer positivement au monde."
     ],
     [
@@ -189,7 +189,7 @@ const aboutContent = {
       "Twigisha abana atari ugutsinda ibizamini gusa, ahubwo no kubategurira ubuzima."
     ],
     [
-      "Ubutumwa bw’abashinze ishuri",
+      "Ubutumwa bw’uwashinze ishuri",
       "Muri Sunshine Academy, twemera ko buri mwana akwiriye amahirwe yo kwiga, gukura no kugera ku ntego ze. Duharanira indashyikirwa, uburere bwiza no gutegura ab’igihe kizaza kugira uruhare rwiza mu isi."
     ],
     [
@@ -225,7 +225,7 @@ const programmePhotoNames = ["daycare","nursery","primary","secondary"];
 function SectionPhoto({src,label,lang}:{src:string;label:string;lang:keyof typeof content}) {
  const [failed,setFailed]=useState(false);
  return <div className="relative mb-7 mx-auto flex aspect-[16/7] max-h-[420px] w-full items-center justify-center overflow-hidden rounded-xl bg-[#EDE0CC] text-[#123c65]">
- {failed?<div className="p-5 text-center text-lg"><span aria-hidden="true" className="mb-2 block text-3xl">▧</span>{lang==="en"?"Photo to be added":lang==="fr"?"Photo à ajouter":"Ifoto izashyirwaho"}<span className="mt-1 block text-base">{label}</span></div>:<img src={src} alt={label} loading="lazy" onError={()=>setFailed(true)} className="h-full w-full object-cover"/>}
+ {failed?<div className="p-5 text-center text-base"><span aria-hidden="true" className="mb-2 block text-2xl">▧</span>{lang==="en"?"Photo to be added":lang==="fr"?"Photo à ajouter":"Ifoto izashyirwaho"}<span className="mt-1 block text-base">{label}</span></div>:<img src={src} alt={label} loading="lazy" onError={()=>setFailed(true)} className="h-full w-full object-cover"/>}
  </div>;
 }
 
@@ -233,8 +233,111 @@ const ids=["home","about","campuses","programmes","admissions","activities","gal
 const categories=["life","graduation","celebrations","sports","arts","skills","agriculture","meals"];
 const galleryPhotos=["celebrations","skills","graduation","arts","arts","arts","life","life","life"].map((category,i)=>({category,src:`/images/gallery/${i+1}.jpg`}));
 const slides=[1,2,3,4,5,6,7,8,9,10,11];
+const contactText = {
+  "en": {
+    "campuses": "Campus contacts",
+    "admin": "Administrator",
+    "note": "When the campus contacts are unavailable, please contact the School Administration on:",
+    "email": "Email address",
+    "heading": "Send us a message",
+    "name": "Full name",
+    "phone": "Phone number",
+    "campus": "Preferred campus",
+    "general": "General enquiry",
+    "subject": "Subject",
+    "choose": "Select a subject",
+    "topics": [
+      "Admissions and registration",
+      "School fees",
+      "Academic programmes",
+      "School visit",
+      "Partnerships and sponsorships",
+      "Suggestions and feedback",
+      "Other enquiries"
+    ],
+    "message": "Your message",
+    "privacy": "Your details will be sent through FormSubmit to the school to respond to your enquiry. Please do not include sensitive information.",
+    "send": "Send message"
+  },
+  "fr": {
+    "campuses": "Contacts des campus",
+    "admin": "Administration",
+    "note": "Lorsque les contacts des campus ne sont pas joignables, veuillez contacter l’administration de l’école aux numéros suivants :",
+    "email": "Adresse e-mail",
+    "heading": "Envoyez-nous un message",
+    "name": "Nom complet",
+    "phone": "Téléphone",
+    "campus": "Campus souhaité",
+    "general": "Demande générale",
+    "subject": "Objet",
+    "choose": "Choisir un objet",
+    "topics": [
+      "Admissions et inscriptions",
+      "Frais scolaires",
+      "Programmes scolaires",
+      "Visite de l’école",
+      "Partenariats et parrainage",
+      "Suggestions et commentaires",
+      "Autres demandes"
+    ],
+    "message": "Votre message",
+    "privacy": "Vos coordonnées seront transmises via FormSubmit à l’école pour répondre à votre demande. Ne communiquez pas de données sensibles.",
+    "send": "Envoyer le message"
+  },
+  "rw": {
+    "campuses": "Telefoni z’amashami",
+    "admin": "Ubuyobozi",
+    "note": "Iyo mutabashije kubona abo ku mashami, mwavugana n’ubuyobozi bw’ishuri kuri nimero zikurikira:",
+    "email": "Imeyili",
+    "heading": "Twoherereze ubutumwa",
+    "name": "Amazina yose",
+    "phone": "Nimero ya telefoni",
+    "campus": "Ishami mwifuza",
+    "general": "Ikibazo rusange",
+    "subject": "Impamvu",
+    "choose": "Hitamo impamvu",
+    "topics": [
+      "Kwakira no kwandikisha abanyeshuri",
+      "Amafaranga y’ishuri",
+      "Gahunda z’amasomo",
+      "Gusura ishuri",
+      "Ubufatanye n’inkunga",
+      "Ibitekerezo n’inama",
+      "Ibindi bibazo"
+    ],
+    "message": "Ubutumwa bwawe",
+    "privacy": "Amakuru yawe azanyuzwa kuri FormSubmit agezwe ku ishuri kugira ngo risubize ikibazo cyawe. Ntushyiremo amakuru y’ibanga.",
+    "send": "Ohereza ubutumwa"
+  }
+};
+const fieldClass="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-800";
+
+function Registration({lang}:{lang:keyof typeof content}) {
+ const r = {
+ en:["Online registration","Child’s full name","Date of birth","Gender","Female","Male","Preferred campus","Class requested","Academic year","Previous school (optional)","Parent or guardian’s full name","Relationship to child","Telephone / WhatsApp","Email (optional)","Residential address","Registration fee","Payment method","Merchant code","MoMo transfer","Transaction reference","I am the parent or authorised guardian and agree to the school processing these details for admissions.","Preview only — online submissions and payments are not yet enabled. Do not enter real personal information or pay until the school confirms availability.","Submit registration (not yet available)","Select","Daycare","Payment and admission are subject to school verification."],
+ fr:["Inscription en ligne","Nom complet de l’enfant","Date de naissance","Sexe","Féminin","Masculin","Campus souhaité","Classe demandée","Année scolaire","École précédente (facultatif)","Nom du parent ou tuteur","Lien avec l’enfant","Téléphone / WhatsApp","E-mail (facultatif)","Adresse de résidence","Frais d’inscription","Mode de paiement","Code marchand","Transfert MoMo","Référence de transaction","Je suis le parent ou tuteur autorisé et consens au traitement de ces données pour l’admission.","Aperçu uniquement : les inscriptions et paiements en ligne ne sont pas encore activés. Ne saisissez pas de données réelles et ne payez pas avant confirmation de l’école.","Envoyer (bientôt disponible)","Choisir","Crèche","Le paiement et l’admission sont soumis à la vérification de l’école."],
+ rw:["Kwiyandikisha kuri interineti","Amazina yose y’umwana","Itariki y’amavuko","Igitsina","Gore","Gabo","Ishami mwifuza","Icyiciro mwifuza","Umwaka w’amashuri","Ishuri yabanje kwigamo (si ngombwa)","Amazina y’umubyeyi cyangwa umurinzi","Isano n’umwana","Telefoni / WhatsApp","Imeyili (si ngombwa)","Aho mutuye","Amafaranga yo kwiyandikisha","Uburyo bwo kwishyura","Kode y’umucuruzi","Kohereza MoMo","Nimero y’igikorwa cyo kwishyura","Ndi umubyeyi cyangwa umurinzi wemewe kandi nemeye ko ishuri rikoresha aya makuru mu kwandikisha umwana.","Igerageza gusa: kwiyandikisha no kwishyura kuri interineti ntibiratangira. Ntimushyiremo amakuru nyayo cyangwa ngo mwishyure mbere y’uko ishuri ribyemeza.","Ohereza (ntibiratangira)","Hitamo","Irera ry’abana bato","Ishuri rigomba kugenzura ubwishyu no kwemeza iyakirwa ry’umwana."]
+ }[lang];
+ const [level,setLevel]=useState(""); const [method,setMethod]=useState("merchant");
+ return <section id="registration" className="mt-10 scroll-mt-48 rounded-2xl bg-white p-5 text-slate-800 md:p-8">
+ <h3 className="text-2xl md:text-[36px] font-bold text-[#123c65]">{r[0]}</h3>
+ <p className="my-4 rounded-lg bg-amber-100 p-4 text-amber-950" role="status">{r[21]}</p>
+ <form onSubmit={e=>e.preventDefault()} className="space-y-5">
+ <div className="grid gap-4 md:grid-cols-2">
+ {[[1,"text"],[2,"date"],[10,"text"],[11,"text"],[12,"tel"],[13,"email"],[14,"text"],[8,"text"],[9,"text"]].map(([i,type])=><label key={i} className="block">{r[Number(i)]}<input disabled type={String(type)} className={fieldClass}/></label>)}
+ <label>{r[3]}<select disabled className={fieldClass}><option>{r[23]}</option><option>{r[4]}</option><option>{r[5]}</option></select></label>
+ <label>{r[6]}<select className={fieldClass} defaultValue=""><option value="">{r[23]}</option><option>Kamembe-Cyapa</option><option>Gihundwe-Karushaririza</option></select></label>
+ <label>{r[7]}<select className={fieldClass} value={level} onChange={e=>setLevel(e.target.value)}><option value="">{r[23]}</option><option value="Daycare">{r[24]}</option>{["N1","N2","N3","P1","P2","P3","P4","P5","P6"].map(c=><option key={c}>{c}</option>)}</select></label>
+ </div>
+ <div className="rounded-xl bg-[#F8EED5] p-5"><p className="font-bold text-[#123c65]">{r[15]}</p><p className="text-3xl font-bold text-[#123c65]">{level?(level==="Daycare"?"20,000 RWF":"15,000 RWF"):"—"}</p></div>
+ <label className="block">{r[16]}<select className={fieldClass} value={method} onChange={e=>setMethod(e.target.value)}><option value="merchant">{r[17]}</option><option value="transfer">{r[18]}</option></select></label>
+ <div className="rounded-xl bg-yellow-300 p-5 text-[#123c65]"><strong>MTN MoMo</strong><p className="text-2xl font-bold">{method==="merchant"?"188500":"0783 872 757"}</p><p>{method==="merchant"?"SUNSHINE ACADEMY":"BIGIRIMANA ELIE"}</p></div>
+ <label className="block">{r[19]}<input disabled className={fieldClass}/></label><label className="flex items-start gap-2"><input disabled type="checkbox" className="mt-1"/>{r[20]}</label><p>{r[25]}</p><button disabled type="submit" className="w-full rounded-lg bg-slate-400 px-6 py-3 font-bold text-white">{r[22]}</button>
+ </form></section>;
+}
+
 export default function Home(){
- const [lang,setLang]=useState<keyof typeof content>("en"); const t=content[lang];
+ const [lang,setLang]=useState<keyof typeof content>("en"); const t=content[lang]; const ct=contactText[lang];
  const [open,setOpen]=useState(false); const [slide,setSlide]=useState(0); const [paused,setPaused]=useState(false);
  const [filter,setFilter]=useState("all"); const [selected,setSelected]=useState<number|null>(null);
  const visible=galleryPhotos.filter(p=>filter==="all"||p.category===filter);
@@ -247,25 +350,25 @@ export default function Home(){
   alt="Sunshine Academy Logo"
   style={{backgroundColor:"#F8EED5"}}
   className="h-16 w-auto rounded-md bg-[#F8EED5] p-1 object-contain md:h-20"
-/><span><strong className="block font-serif text-2xl font-bold sm:text-4xl lg:text-[47px] leading-tight">Sunshine Academy</strong><small style={{color:"#B8860B"}} className="block font-serif text-base font-bold italic sm:text-xl lg:text-[25px] leading-tight">{t.motto}</small></span></a><div className="flex gap-2">{(["en","fr","rw"] as const).map(l=><button key={l} aria-pressed={lang===l} onClick={()=>setLang(l)} className={`rounded px-3 py-2 text-sm font-bold ${lang===l?"bg-yellow-300 text-[#123c65]":"border border-[#123c65]/40"}`}>{l.toUpperCase()}</button>)}<button aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)} className="rounded border px-3 lg:hidden">☰</button></div></div><nav className={`${open?"flex":"hidden"} w-full flex-col gap-2 bg-[#123c65] px-4 py-2 text-white md:px-6 lg:flex lg:flex-row lg:justify-between`}>{[0,3,2,1,4,5,6,7].map(i=><a key={ids[i]} href={`#${ids[i]}`} onClick={()=>setOpen(false)} style={{color:"#F8EED5"}} className="rounded px-2 py-2 text-base font-bold uppercase tracking-wide hover:bg-[#EDE0CC]/10 lg:text-lg">{t.nav[i]}</a>)}</nav></header>
- <main><section id="home" className="relative isolate flex min-h-[540px] scroll-mt-48 items-center overflow-hidden bg-[#123c65] text-white md:min-h-[650px]"><div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">{slides.map((photo,i)=><img key={photo} src={`/images/slideshow/${photo}${photo===6?".jpeg":photo===7?".JPG":".jpg"}`} alt="" className="absolute inset-0 h-full w-full object-cover motion-reduce:!transition-none motion-reduce:!transform-none" style={{opacity:slide===i?1:0,transform:slide===i?"scale(1.07)":"scale(1)",transition:"opacity 2000ms ease-in-out, transform 9000ms ease-out"}}/>)}</div><div className="absolute inset-0 -z-10" style={{background: "linear-gradient(to right, rgba(9,41,69,0.9) 0%, rgba(9,41,69,0.5) 50%, rgba(9,41,69,0.2) 100%)"}}/><div className="w-full px-4 py-20 md:px-6 md:py-24"><h1 className="mb-5 max-w-5xl font-serif text-4xl font-bold leading-tight text-yellow-300 sm:text-5xl lg:text-6xl">{t.welcome.endsWith("Sunshine Academy") ? <>{t.welcome.slice(0, -"Sunshine Academy".length).trim()}<span className="block">Sunshine Academy</span></> : t.welcome}</h1><p style={{color:"#FFFFFF",fontFamily:"Arial, sans-serif"}} className="max-w-4xl text-2xl font-bold italic leading-snug sm:text-3xl lg:text-4xl">{t.hero}</p><p style={{color:"#FFFFFF",fontFamily:"Arial, sans-serif",fontSize:"16px",fontWeight:400}} className="mt-6 max-w-xl leading-relaxed">{t.intro}</p><div className="mt-8 flex flex-wrap gap-4"><a href="#admissions" className="rounded-lg bg-yellow-300 px-6 py-4 font-bold text-[#123c65]">{t.apply}</a><a href="#about" style={{color:"#FFFFFF"}} className="rounded-lg border border-white px-6 py-4 font-bold">{t.discover}</a></div><div className="mt-10 flex items-center gap-3">{slides.map((s,i)=><button key={s} aria-label={`${i+1}`} aria-pressed={slide===i} onClick={()=>setSlide(i)} className={`h-4 w-4 rounded-full border ${slide===i?"bg-yellow-300":"bg-[#EDE0CC]/40"}`}/>)}<button aria-label={paused?"Play":"Pause"} onClick={()=>setPaused(!paused)} className="rounded border px-3 py-1">{paused?"▶":"Ⅱ"}</button></div></div></section>
+/><span><strong className="block font-serif text-xl font-bold sm:text-3xl lg:text-[47px] leading-tight">Sunshine Academy</strong><small style={{color:"#B8860B"}} className="block font-serif text-base font-bold italic sm:text-lg lg:text-[20px] leading-tight">{t.motto}</small></span></a><div className="flex gap-2">{(["en","fr","rw"] as const).map(l=><button key={l} aria-pressed={lang===l} onClick={()=>setLang(l)} className={`rounded px-3 py-2 text-sm font-bold ${lang===l?"bg-yellow-300 text-[#123c65]":"border border-[#123c65]/40"}`}>{l.toUpperCase()}</button>)}<button aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)} className="rounded border px-3 lg:hidden">☰</button></div></div><nav className={`${open?"flex":"hidden"} w-full flex-col gap-2 bg-[#123c65] px-4 py-2 text-white md:px-6 lg:flex lg:flex-row lg:justify-between`}>{[0,3,2,1,4,5,6,7].map(i=><a key={ids[i]} href={`#${ids[i]}`} onClick={()=>setOpen(false)} style={{color:"#F8EED5"}} className="rounded px-2 py-2  font-bold uppercase tracking-wide hover:bg-[#EDE0CC]/10   lg:text-[20px]">{t.nav[i]}</a>)}</nav></header>
+ <main><section id="home" className="relative isolate flex min-h-[540px] scroll-mt-48 items-center overflow-hidden bg-[#123c65] text-white md:min-h-[650px]"><div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">{slides.map((photo,i)=><img key={photo} src={`/images/slideshow/${photo}${photo===6?".jpeg":photo===7?".JPG":".jpg"}`} alt="" className="absolute inset-0 h-full w-full object-cover motion-reduce:!transition-none motion-reduce:!transform-none" style={{opacity:slide===i?1:0,transform:slide===i?"scale(1.07)":"scale(1)",transition:"opacity 2000ms ease-in-out, transform 9000ms ease-out"}}/>)}</div><div className="absolute inset-0 -z-10" style={{background: "linear-gradient(to right, rgba(9,41,69,0.9) 0%, rgba(9,41,69,0.5) 50%, rgba(9,41,69,0.2) 100%)"}}/><div className="w-full px-4 py-20 md:px-6 md:py-24"><h1 className="mb-5 max-w-5xl font-serif text-3xl font-bold leading-tight text-yellow-300 sm:text-4xl lg:text-[57px]">{t.welcome.endsWith("Sunshine Academy") ? <>{t.welcome.slice(0, -"Sunshine Academy".length).trim()}<span className="block">Sunshine Academy</span></> : t.welcome}</h1><p style={{color:"#FFFFFF",fontFamily:"Arial, sans-serif"}} className="max-w-4xl text-xl font-bold italic leading-snug sm:text-2xl lg:text-3xl">{t.hero}</p><p style={{color:"#FFFFFF",fontFamily:"Arial, sans-serif",fontSize:"20px",fontWeight:400}} className="mt-6 max-w-xl leading-relaxed">{t.intro}</p><div className="mt-8 flex flex-wrap gap-4"><a href="#registration" className="rounded-lg bg-yellow-300 px-6 py-4 font-bold text-[#123c65]">{t.apply}</a><a href="#about" style={{color:"#FFFFFF"}} className="rounded-lg border border-white px-6 py-4 font-bold">{t.discover}</a></div><div className="mt-10 flex items-center gap-3">{slides.map((s,i)=><button key={s} aria-label={`${i+1}`} aria-pressed={slide===i} onClick={()=>setSlide(i)} className={`h-4 w-4 rounded-full border ${slide===i?"bg-yellow-300":"bg-[#EDE0CC]/40"}`}/>)}<button aria-label={paused?"Play":"Pause"} onClick={()=>setPaused(!paused)} className="rounded border px-3 py-1">{paused?"▶":"Ⅱ"}</button></div></div></section>
  <section id="about" style={{fontFamily:"Arial, sans-serif"}} className="scroll-mt-48 bg-[#F8EED5] px-4 py-16 md:px-6">
- <div className="mb-10 text-center"><p className="font-bold uppercase tracking-widest text-[#B8860B]">{t.motto}</p><h2 className="mt-3 text-4xl md:text-5xl font-bold text-[#123c65]">{t.nav[1]} — Sunshine Academy</h2><p className="mt-3 text-xl italic text-[#123c65]">{lang==="en"?"Excellence in Education, Character and Innovation.":lang==="fr"?"Excellence dans l’éducation, le caractère et l’innovation.":"Indashyikirwa mu burezi, uburere no guhanga udushya."}</p></div>
- <div className="mb-12 grid grid-cols-2 gap-3 md:grid-cols-4">{["1,300+","900+","2","2015"].map((n,i)=><div key={n} className="rounded-xl bg-[#123c65] p-5 text-center text-lg text-white"><strong className="block text-4xl md:text-5xl font-bold text-yellow-300">{n}</strong><span>{i===0?(lang==="en"?"Learners educated":lang==="fr"?"Élèves formés":"Abanyeshuri bize hano"):t.stats[[0,0,1,2][i]]}</span></div>)}</div>
+ <div className="mb-10 text-center"><p className="font-bold uppercase tracking-widest text-[#B8860B]  lg:text-[20px]">{t.motto}</p><h2 className="text-3xl md:text-[45px] mt-3   font-bold text-[#123c65]">{t.nav[1]} — Sunshine Academy</h2><p className="mt-3 text-lg italic text-[#123c65]">{lang==="en"?"Excellence in Education, Character and Innovation.":lang==="fr"?"Excellence dans l’éducation, le caractère et l’innovation.":"Indashyikirwa mu burezi, uburere no guhanga udushya."}</p></div>
+ <div className="mb-12 grid grid-cols-2 gap-3 md:grid-cols-4">{["1,300+","900+","2","2015"].map((n,i)=><div key={n} className="rounded-xl bg-[#123c65] p-5 text-center text-base text-white"><strong className="block text-3xl md:text-[36px] font-bold text-yellow-300">{n}</strong><span>{i===0?(lang==="en"?"Learners educated":lang==="fr"?"Élèves formés":"Abanyeshuri bize hano"):t.stats[[0,0,1,2][i]]}</span></div>)}</div>
 </section>
- <section id="programmes" style={{fontFamily:"Arial, sans-serif"}} className="w-full scroll-mt-48 bg-[#F8EED5] px-4 py-16 md:px-6"><div className="mx-auto max-w-6xl"><h2 className="mb-10 text-center text-4xl font-bold text-[#123c65] md:text-5xl">{lang==="en"?"Our Educational Programmes":lang==="fr"?"Notre enseignement":"Ibyiciro by’amashuri yacu"}</h2><div className="flex flex-col gap-10">{educationContent[lang].map(([heading,tagline,description],i)=><article key={i} className="rounded-2xl border border-[#B8860B]/20 bg-white p-6 shadow-sm md:p-10"><h3 className="mb-6 font-serif text-3xl font-bold text-[#123c65] md:text-4xl">{heading}</h3><SectionPhoto key={programmePhotoNames[i]} src={`/images/programmes/${programmePhotoNames[i]}.jpg`} label={heading} lang={lang}/><p className="mb-4 text-xl font-bold italic text-[#8B6508] md:text-2xl">{tagline}</p><p className="text-lg leading-relaxed md:text-xl">{description}</p></article>)}</div></div></section>
- <section id="campuses" className="scroll-mt-48 bg-slate-50 px-4 md:px-6 py-16"><div className="w-full"><h2 className="mb-8 text-3xl font-bold text-[#123c65]">{t.campus}</h2><div className="flex flex-col gap-8">{["Kamembe-Cyapa","Gihundwe-Karushaririza"].map((c,i)=><article key={c} className="rounded-2xl border-t-4 border-emerald-600 bg-[#EDE0CC] p-8 shadow"><span className="font-bold text-emerald-700">0{i+1}</span><h3 className="mt-3 text-2xl font-bold text-[#123c65]">{c}</h3><p className="mb-5">Rusizi, Rwanda</p><SectionPhoto key={c} src={`/images/campuses/${i===0?"cyapa":"karushaririza"}.jpg`} label={c} lang={lang}/></article>)}</div></div></section>
+ <section id="programmes" style={{fontFamily:"Arial, sans-serif"}} className="w-full scroll-mt-48 bg-[#F8EED5] px-4 py-16 md:px-6"><div className="mx-auto max-w-6xl"><h2 className="text-3xl md:text-[45px] mb-10 text-center  font-bold text-[#123c65] ">{lang==="en"?"Our Educational Programmes":lang==="fr"?"Notre enseignement":"Ibyiciro by’amashuri yacu"}</h2><div className="flex flex-col gap-10">{educationContent[lang].map(([heading,tagline,description],i)=><article key={i} className="rounded-2xl border border-[#B8860B]/20 bg-white p-6 shadow-sm md:p-10"><h3 className="text-2xl md:text-[36px] mb-6 font-serif  font-bold text-[#123c65] ">{heading}</h3><SectionPhoto key={programmePhotoNames[i]} src={`/images/programmes/${programmePhotoNames[i]}.jpg`} label={heading} lang={lang}/><p className="mb-4 text-lg font-bold italic text-[#8B6508] md:text-xl">{tagline}</p><p className="text-base md:text-[20px] leading-relaxed">{description}</p></article>)}</div></div></section>
+ <section id="campuses" className="scroll-mt-48 bg-slate-50 px-4 md:px-6 py-16"><div className="w-full"><h2 className="text-3xl md:text-[45px] mb-8  font-bold text-[#123c65]">{t.campus}</h2><div className="flex flex-col gap-8">{["Kamembe-Cyapa","Gihundwe-Karushaririza"].map((c,i)=><article key={c} className="rounded-2xl border-t-4 border-emerald-600 bg-[#EDE0CC] p-8 shadow"><span className="font-bold text-emerald-700">0{i+1}</span><h3 className="text-2xl md:text-[36px] mt-3  font-bold text-[#123c65]">{c}</h3><p className="mb-5 md:text-[20px]">Rusizi, Rwanda</p><SectionPhoto key={c} src={`/images/campuses/${i===0?"cyapa":"karushaririza"}.jpg`} label={c} lang={lang}/></article>)}</div></div></section>
  <section id="about-details" style={{fontFamily:"Arial, sans-serif"}} className="scroll-mt-48 bg-[#F8EED5] px-4 py-16 md:px-6">
  <div className="mx-auto max-w-6xl flex flex-col gap-10">{[2,1,0,3,4,5,6,7].map((i,position)=>{const [heading,...paragraphs]=aboutContent[lang][i];return <article key={i} className={`rounded-2xl border border-[#B8860B]/20 p-6 md:p-10 shadow-sm ${i===6?"bg-[#123c65] text-white":"bg-white text-slate-800"}`}>
- <h3 className={`mb-6 font-serif text-3xl md:text-4xl font-bold ${i===6?"text-yellow-300":"text-[#123c65]"}`}><span className="mr-3 text-xl text-[#B8860B]">0{position+1}</span>{heading}</h3>
+ <h3 className={`text-2xl md:text-[36px] mb-6 font-serif   font-bold ${i===6?"text-yellow-300":"text-[#123c65]"}`}><span className="mr-3 text-lg text-[#B8860B]">0{position+1}</span>{heading}</h3>
  <SectionPhoto key={aboutPhotoNames[i]} src={`/images/about/${aboutPhotoNames[i]}.jpg`} label={heading} lang={lang}/>
- {i===3?<div className="flex flex-col gap-4">{paragraphs.map((p,j)=><div key={j} className="rounded-xl border-t-4 border-[#B8860B] bg-[#F8EED5] p-5"><strong className="text-xl md:text-2xl text-[#123c65]">{p.split(":")[0]}</strong><p className="mt-2 text-lg leading-relaxed">{p.split(":").slice(1).join(":").trim()}</p></div>)}</div>:<div className="space-y-5 text-lg md:text-xl leading-relaxed">{paragraphs.map((p,j)=><p key={j}>{(i===6||i===7&&j<paragraphs.length-1||i===4&&j>0&&j<paragraphs.length-1)&&<span className="mr-2 font-bold text-[#B8860B]">•</span>}{p}</p>)}</div>}
- {i===5&&<p className="mt-8 rounded-xl border-l-4 border-[#B8860B] bg-[#F8EED5] p-6 text-2xl md:text-[28px] font-bold text-[#123c65]">Elie BIGIRIMANA &amp; Nadine RUGWIRO<br/><span className="text-lg font-normal italic">{lang==="en"?"Founders of Sunshine Academy · Elie BIGIRIMANA — Managing Director":lang==="fr"?"Fondateurs de Sunshine Academy · Elie BIGIRIMANA — Directeur général":"Abashinze Sunshine Academy · Elie BIGIRIMANA — Umuyobozi mukuru"}</span></p>}
- {i===6&&<div className="mt-8 rounded-xl border border-yellow-300/50 bg-white/10 p-6"><p className="text-2xl md:text-[28px] font-bold text-yellow-300">KAYONDO Edward</p><p className="mt-2 text-lg text-white">{lang==="en"?"Principal":lang==="fr"?"Directeur de l’école (Principal)":"Umuyobozi w’ishuri"}</p></div>}
+ {i===3?<div className="flex flex-col gap-4">{paragraphs.map((p,j)=><div key={j} className="rounded-xl border-t-4 border-[#B8860B] bg-[#F8EED5] p-5"><strong className="text-lg md:text-xl text-[#123c65]">{p.split(":")[0]}</strong><p className="mt-2 text-base md:text-[20px] leading-relaxed">{p.split(":").slice(1).join(":").trim()}</p></div>)}</div>:<div className="space-y-5 text-base md:text-[20px] leading-relaxed">{paragraphs.map((p,j)=><p key={j}>{(i===6||i===7&&j<paragraphs.length-1||i===4&&j>0&&j<paragraphs.length-1)&&<span className="mr-2 font-bold text-[#B8860B]">•</span>}{p}</p>)}</div>}
+ {i===5&&<p className="mt-8 rounded-xl border-l-4 border-[#B8860B] bg-[#F8EED5] p-6 text-xl md:text-[22px] font-bold text-[#123c65]">{lang==="en"?"Founder":lang==="fr"?"Fondateur":"Uwashinze ishuri"}</p>}
+ {i===6&&<div className="mt-8 rounded-xl border border-yellow-300/50 bg-white/10 p-6"><p className="text-xl md:text-[22px] font-bold text-yellow-300">KAYONDO Edward</p><p className="mt-2 text-base text-white">{lang==="en"?"Principal":lang==="fr"?"Directeur de l’école (Principal)":"Umuyobozi w’ishuri"}</p></div>}
  <div className="clear-both"/></article>})}</div></section>
- <section id="admissions" className="scroll-mt-48 bg-[#176b49] px-4 md:px-6 py-16 text-white"><div className="w-full"><h2 className="text-3xl font-bold text-yellow-300">{t.nav[4]}</h2><p className="mt-4 text-lg">{t.admissions}</p><a href="#contact" className="mt-6 inline-block rounded-lg bg-yellow-300 px-6 py-3 font-bold text-[#123c65]">{t.nav[7]}</a></div></section>
- <section id="activities" className="w-full scroll-mt-48 px-4 md:px-6 py-16"><h2 className="mb-4 text-3xl font-bold text-[#123c65]">{t.nav[5]}</h2><p className="mb-8 text-lg">{t.activities}</p><div className="grid gap-6 md:grid-cols-3">{t.projects.map((p,i)=><article key={p} className="overflow-hidden rounded-xl border bg-slate-50">{i<2?<img src={`/images/gallery/${i===0?2:4}.jpg`} alt={p} className="aspect-video w-full object-cover"/>:<div className="flex aspect-video items-center justify-center bg-emerald-100 text-5xl">🌱</div>}<h3 className="p-5 text-xl font-bold text-[#123c65]">{p}</h3></article>)}</div></section>
- <section id="gallery" className="scroll-mt-48 bg-slate-50 px-4 md:px-6 py-16"><div className="w-full"><h2 className="text-3xl font-bold text-[#123c65]">{t.nav[6]}</h2><div className="my-8 flex flex-wrap gap-2">{["all",...categories].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setSelected(null);}} className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter===c?"bg-[#123c65] text-white":"bg-[#EDE0CC] text-[#123c65]"}`}>{label(c)}</button>)}</div>{!visible.length&&<p>{t.soon}</p>}<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map((p,i)=><button key={p.src} onClick={()=>setSelected(i)} className="overflow-hidden rounded-2xl bg-[#EDE0CC] text-left shadow hover:shadow-lg"><img src={p.src} alt={label(p.category)} loading="lazy" className="aspect-[4/3] w-full object-cover"/><span className="block p-4 font-semibold text-[#123c65]">{label(p.category)}</span></button>)}</div></div></section>
+ <section id="admissions" className="scroll-mt-48 bg-[#176b49] px-4 md:px-6 py-16 text-white"><div className="w-full"><h2 className="text-3xl md:text-[45px]  font-bold text-yellow-300">{t.nav[4]}</h2><p className="mt-4 text-base md:text-[20px]">{t.admissions}</p><a href="#contact" className="mt-6 inline-block rounded-lg bg-yellow-300 px-6 py-3 font-bold text-[#123c65]">{t.nav[7]}</a><a href="#registration" className="ml-3 mt-6 inline-block rounded-lg bg-yellow-300 px-6 py-3 font-bold text-[#123c65]">{t.apply}</a><Registration lang={lang}/></div></section>
+ <section id="activities" className="w-full scroll-mt-48 px-4 md:px-6 py-16"><h2 className="text-3xl md:text-[45px] mb-4  font-bold text-[#123c65]">{t.nav[5]}</h2><p className="mb-8 text-base md:text-[20px]">{t.activities}</p><div className="grid gap-6 md:grid-cols-3">{t.projects.map((p,i)=><article key={p} className="overflow-hidden rounded-xl border bg-slate-50">{i<2?<img src={`/images/gallery/${i===0?2:4}.jpg`} alt={p} className="aspect-video w-full object-cover"/>:<div className="flex aspect-video items-center justify-center bg-emerald-100 text-4xl">🌱</div>}<h3 className="text-2xl md:text-[36px] p-5  font-bold text-[#123c65]">{p}</h3></article>)}</div></section>
+ <section id="gallery" className="scroll-mt-48 bg-slate-50 px-4 md:px-6 py-16"><div className="w-full"><h2 className="text-3xl md:text-[45px]  font-bold text-[#123c65]">{t.nav[6]}</h2><div className="my-8 flex flex-wrap gap-2">{["all",...categories].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setSelected(null);}} className={`rounded-full border px-4 py-2 text-sm font-semibold ${filter===c?"bg-[#123c65] text-white":"bg-[#EDE0CC] text-[#123c65]"}`}>{label(c)}</button>)}</div>{!visible.length&&<p>{t.soon}</p>}<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map((p,i)=><button key={p.src} onClick={()=>setSelected(i)} className="overflow-hidden rounded-2xl bg-[#EDE0CC] text-left shadow hover:shadow-lg"><img src={p.src} alt={label(p.category)} loading="lazy" className="aspect-[4/3] w-full object-cover"/><span className="block p-4 font-semibold text-[#123c65]">{label(p.category)}</span></button>)}</div></div></section>
  {selected!==null&&visible[selected]&&<div role="dialog" aria-modal="true" aria-label={t.nav[6]} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-4 text-white" onClick={()=>setSelected(null)}><button autoFocus onClick={()=>setSelected(null)} className="absolute right-4 top-4 rounded border px-4 py-2">{t.close} ×</button><img src={visible[selected].src} alt={label(visible[selected].category)} className="max-h-[72vh] max-w-full object-contain" onClick={e=>e.stopPropagation()}/><div className="mt-4 flex items-center gap-4" onClick={e=>e.stopPropagation()}><button className="rounded border px-3 py-2" onClick={()=>setSelected((selected+visible.length-1)%visible.length)}>{t.previous}</button><span>{selected+1} / {visible.length}</span><button className="rounded border px-3 py-2" onClick={()=>setSelected((selected+1)%visible.length)}>{t.next}</button></div></div>}
- <section id="contact" className="w-full scroll-mt-48 px-4 md:px-6 py-16"><h2 className="mb-4 text-3xl font-bold text-[#123c65]">{t.nav[7]}</h2><p className="text-lg">{t.contact}</p><div className="mt-6 flex flex-col items-start gap-3" style={{fontFamily:"Arial, sans-serif"}}><a href="tel:+250788516048" className="text-xl font-semibold text-[#123c65] hover:underline">☎ +250 788 516 048</a><a href="tel:+250788873758" className="text-xl font-semibold text-[#123c65] hover:underline">☎ +250 788 873 758</a></div></section></main><footer className="bg-[#123c65] px-4 md:px-6 py-12 text-center text-white"><strong className="text-xl">SUNSHINE ACADEMY</strong><p className="mt-2 text-base font-medium italic text-yellow-300">{t.motto}</p><p className="mt-3 text-sm text-blue-100">Kamembe-Cyapa · Gihundwe-Karushaririza · Rwanda</p></footer></div>;
+ <section id="contact" className="w-full scroll-mt-48 px-4 md:px-6 py-16"><h2 className="text-3xl md:text-[45px] mb-4  font-bold text-[#123c65]">{t.nav[7]}</h2><p className="text-base md:text-[20px]">{t.contact}</p><div className="mt-8 grid gap-8 lg:grid-cols-2"><div className="rounded-2xl bg-white p-6 shadow-sm"><h3 className="text-xl md:text-[26px]  font-bold text-[#123c65]">{ct.campuses}</h3><div className="mt-4 flex flex-col gap-3">{["+250788516048","+250788873758"].map(n=><div key={n} className="flex flex-wrap items-center gap-3"><a href={`tel:${n}`} className="text-[20px] md:text-[22px] font-bold text-[#123c65] hover:underline">☎ {n.replace(/^(\+250)(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4")}</a><a href={`https://wa.me/${n.slice(1)}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${n}`} className="inline-flex items-center gap-2 rounded-lg bg-[#176b49] px-3 py-2 text-sm font-bold text-white hover:opacity-90">WhatsApp</a></div>)}</div><h3 className="text-xl md:text-[26px] mt-8  font-bold text-[#123c65]">{ct.admin}</h3><p className="mt-2 md:text-[20px]">{ct.note}</p><div className="mt-4 flex flex-col gap-3">{["+250787691756","+250788405449","+250788405478"].map(n=><div key={n} className="flex flex-wrap items-center gap-3"><a href={`tel:${n}`} className="text-[20px] md:text-[22px] font-bold text-[#123c65] hover:underline">☎ {n.replace(/^(\+250)(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4")}</a><a href={`https://wa.me/${n.slice(1)}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${n}`} className="inline-flex items-center gap-2 rounded-lg bg-[#176b49] px-3 py-2 text-sm font-bold text-white hover:opacity-90">WhatsApp</a></div>)}</div><h3 className="text-xl md:text-[26px] mt-8  font-bold text-[#123c65]">{ct.email}</h3><a className="break-all text-[20px] font-bold text-[#123c65] underline" href="mailto:sunshinebigirimana@gmail.com">sunshinebigirimana@gmail.com</a></div><form action="https://formsubmit.co/sunshinebigirimana@gmail.com" method="POST" className="rounded-2xl bg-white p-6 shadow-sm space-y-4"><h3 className="text-xl md:text-[26px]  font-bold text-[#123c65]">{ct.heading}</h3><input type="hidden" name="_subject" value="Sunshine Academy website enquiry"/><input type="text" name="_honey" style={{display:"none"}} tabIndex={-1} autoComplete="off"/><label className="block">{ct.name} *<input required name="name" autoComplete="name" maxLength={120} className={fieldClass}/></label><label className="block">{ct.email} *<input required type="email" name="email" autoComplete="email" className={fieldClass}/></label><label className="block">{ct.phone} *<input required type="tel" name="phone" autoComplete="tel" maxLength={40} className={fieldClass}/></label><label className="block">{ct.campus}<select name="campus" className={fieldClass}><option value="General">{ct.general}</option><option>Kamembe-Cyapa</option><option>Gihundwe-Karushaririza</option></select></label><label className="block">{ct.subject} *<select required name="subject" className={fieldClass}><option value="">{ct.choose}</option>{ct.topics.map((topic,i)=><option key={i} value={contactText.en.topics[i]}>{topic}</option>)}</select></label><label className="block">{ct.message} *<textarea required name="message" rows={5} maxLength={3000} className={fieldClass}/></label><p className="text-sm text-slate-600">{ct.privacy}</p><button type="submit" className="w-full rounded-lg bg-[#123c65] px-6 py-3 font-bold text-white hover:opacity-90">{ct.send}</button></form></div></section></main><footer className="bg-[#123c65] px-4 md:px-6 py-12 text-center text-white"><strong className="text-lg">SUNSHINE ACADEMY</strong><p className="mt-2 text-base font-medium italic text-yellow-300">{t.motto}</p><p className="mt-3 text-sm text-blue-100">Kamembe-Cyapa · Gihundwe-Karushaririza · Rwanda</p></footer></div>;
 }
